@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1a2a6c" />
+<title>Skycast</title>
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<div id="skyBg" class="sky-bg sky-clear-day">
+  <div id="decorLayer" class="decor-layer"></div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">☁️</span>
+    <h1>Skycast</h1>
+  </div>
+  <div class="topbar-actions">
+    <button id="searchBtn" class="icon-btn" title="Search city" aria-label="Search city">🔍</button>
+    <button id="unitBtn" class="icon-btn unit-btn" title="Toggle units" aria-label="Toggle units">°C</button>
+  </div>
+</header>
+
+<nav id="locationChips" class="location-chips"></nav>
+
+<main id="mainContent">
+
+  <div id="loadingState" class="loading-state">
+    <div class="spinner"></div>
+    <p>Finding your weather…</p>
+  </div>
+
+  <div id="permissionState" class="empty-state hidden">
+    <p class="empty-icon">📍</p>
+    <p>Allow location access for instant local weather, or search for a city instead.</p>
+    <div class="empty-actions">
+      <button id="useLocationBtn" class="btn-primary">Use my location</button>
+      <button id="searchInsteadBtn" class="btn-ghost">Search a city</button>
+    </div>
+  </div>
+
+  <div id="errorState" class="empty-state hidden">
+    <p class="empty-icon">⚠️</p>
+    <p id="errorText">Something went wrong.</p>
+    <button id="errorSearchBtn" class="btn-primary">Search a city</button>
+  </div>
+
+  <div id="weatherView" class="weather-view hidden">
+
+    <section class="hero-card glass">
+      <p id="heroLocation" class="hero-location"></p>
+      <p id="heroStale" class="hero-stale hidden">Offline — showing last update</p>
+      <div class="hero-icon-wrap">
+        <div id="heroIconGlow" class="hero-icon-glow"></div>
+        <span id="heroIcon" class="hero-icon">☀️</span>
+      </div>
+      <p id="heroTemp" class="hero-temp">--°</p>
+      <p id="heroCondition" class="hero-condition">--</p>
+      <p id="heroFeelsLike" class="hero-feels">Feels like --°</p>
+
+      <div class="stat-row">
+        <div class="stat-chip glass">
+          <span class="stat-icon">💧</span>
+          <span id="statHumidity" class="stat-value">--%</span>
+          <span class="stat-label">Humidity</span>
+        </div>
+        <div class="stat-chip glass">
+          <span class="stat-icon">💨</span>
+          <span id="statWind" class="stat-value">-- km/h</span>
+          <span class="stat-label">Wind</span>
+        </div>
+        <div class="stat-chip glass">
+          <span class="stat-icon">☀️</span>
+          <span id="statUv" class="stat-value">--</span>
+          <span class="stat-label">UV Index</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="forecast-section">
+      <p class="section-label">Hourly forecast</p>
+      <div id="hourlyRow" class="hourly-row"></div>
+    </section>
+
+    <section class="forecast-section">
+      <p class="section-label">7-day forecast</p>
+      <div id="dailyList" class="daily-list"></div>
+    </section>
+
+  </div>
+</main>
+
+<div id="installToast" class="install-toast hidden">
+  <span>Install Skycast for quick access</span>
+  <div>
+    <button id="installBtn" class="btn-primary small">Install</button>
+    <button id="dismissInstallBtn" class="btn-ghost small">Not now</button>
+  </div>
+</div>
+
+<footer>
+  <p>🔒 Skycast — your saved locations stay on this device, no account, no cloud.</p>
+</footer>
+
+<!-- Search modal -->
+<div id="searchModal" class="modal hidden">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-inner">
+    <button class="modal-close" data-close aria-label="Close">✕</button>
+    <h2>Add a location</h2>
+    <input id="citySearchInput" type="text" placeholder="Search for a city…" autocomplete="off" />
+    <div id="searchResults" class="search-results"></div>
+    <p id="searchHint" class="hint">Type at least 2 letters to search.</p>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
